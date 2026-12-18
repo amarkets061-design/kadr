@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KADR</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:4px;color:#e8c46b}
+.sub{font-size:10px;color:#8992a4;letter-spacing:3px}
+.profile{background:#171d2b;border:1px solid #30384a;border-radius:50%;padding:12px}
+.search{margin:0 16px;background:#151b29;border:1px solid #293247;border-radius:14px;padding:15px;color:#8992a4}
+h3{margin:25px 17px 14px;font-size:18px}
+.hero{margin:18px 16px;border-radius:19px;min-height:190px;padding:25px;background:linear-gradient(90deg,#101522,#18253b);border:1px solid #30384a}
+.tag{color:#e8c46b;font-size:11px;letter-spacing:2px}
+.hero h1{font-size:29px;margin:13px 0 8px}
+.hero p{font-size:12px;color:#a9b1c0}
+.btn{background:#e8c46b;color:#10131b;border:0;padding:12px 20px;border-radius:10px;font-weight:bold}
+.genres{display:flex;gap:9px;overflow:auto;padding:0 16px}
+.genre{white-space:nowrap;padding:11px 16px;background:#151b29;border-radius:20px;font-size:12px;color:#c2c9d4}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 16px}
+.poster{height:190px;border-radius:13px;background:linear-gradient(145deg,#29364b,#101522);display:flex;align-items:center;justify-content:center;color:#d8bb72;font-size:13px}
+.movie-name{font-weight:bold;font-size:13px;margin-top:9px}
+.movie-info{font-size:11px;color:#8992a4;margin-top:5px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101521;border-top:1px solid #293247;display:flex;justify-content:space-around;padding:14px 5px}
+nav span{font-size:11px;color:#b5bdcb;text-align:center}
+nav b{display:block;font-size:19px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+<div><div class="logo">KADR</div><div class="sub">CINEMA EXPERIENCE</div></div>
+<div class="profile">👤</div>
+</header>
+
+<div class="search">🔎 Kino nomi yoki 4 xonali kod...</div>
+
+<div class="hero">
+<div class="tag">KADR ORIGINAL</div>
+<h1>Kino olamiga xush kelibsiz</h1>
+<p>Sevimli filmlaringiz — bitta platformada.</p>
+<button class="btn" onclick="alert('Tez orada!')">Kashf qilish →</button>
+</div>
+
+<h3>🎭 Janrlar</h3>
+<div class="genres">
+<div class="genre">Barchasi</div>
+<div class="genre">Jangari</div>
+<div class="genre">Drama</div>
+<div class="genre">Komediya</div>
+<div class="genre">Fantastika</div>
+</div>
+
+<h3>🔥 Tavsiya etiladi</h3>
+<div class="movies">
+<div><div class="poster">KADR POSTER</div><div class="movie-name">Kino nomi</div><div class="movie-info">Drama · Bepul</div></div>
+<div><div class="poster">KADR POSTER</div><div class="movie-name">Kino nomi</div><div class="movie-info">Jangari · Premium</div></div>
+</div>
+
+<nav>
+<span><b>⌂</b>Bosh sahifa</span>
+<span><b>▦</b>Kinolar</span>
+<span><b>♡</b>Saqlangan</span>
+<span><b>♙</b>Profil</span>
+</nav>
+</body>
+</html>
