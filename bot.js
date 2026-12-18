@@ -108,7 +108,7 @@ bot.onText(/\/start/, (msg) => {
         keyboard: [[
           {
             text: '🎬 KADR ilovasini ochish',
-            web_app: { url: APP_URL || 'https://example.com' }
+            web_app: { url: 'https://kadr-oed0.onrender.com' }
           }
         ]],
         resize_keyboard: true
