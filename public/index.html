@@ -2,69 +2,517 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KADR</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;background:#080b12;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
-header{padding:22px 18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:900;letter-spacing:4px;color:#e8c46b}
-.sub{font-size:10px;color:#8992a4;letter-spacing:3px}
-.profile{background:#171d2b;border:1px solid #30384a;border-radius:50%;padding:12px}
-.search{margin:0 16px;background:#151b29;border:1px solid #293247;border-radius:14px;padding:15px;color:#8992a4}
-h3{margin:25px 17px 14px;font-size:18px}
-.hero{margin:18px 16px;border-radius:19px;min-height:190px;padding:25px;background:linear-gradient(90deg,#101522,#18253b);border:1px solid #30384a}
-.tag{color:#e8c46b;font-size:11px;letter-spacing:2px}
-.hero h1{font-size:29px;margin:13px 0 8px}
-.hero p{font-size:12px;color:#a9b1c0}
-.btn{background:#e8c46b;color:#10131b;border:0;padding:12px 20px;border-radius:10px;font-weight:bold}
-.genres{display:flex;gap:9px;overflow:auto;padding:0 16px}
-.genre{white-space:nowrap;padding:11px 16px;background:#151b29;border-radius:20px;font-size:12px;color:#c2c9d4}
-.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 16px}
-.poster{height:190px;border-radius:13px;background:linear-gradient(145deg,#29364b,#101522);display:flex;align-items:center;justify-content:center;color:#d8bb72;font-size:13px}
-.movie-name{font-weight:bold;font-size:13px;margin-top:9px}
-.movie-info{font-size:11px;color:#8992a4;margin-top:5px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101521;border-top:1px solid #293247;display:flex;justify-content:space-around;padding:14px 5px}
-nav span{font-size:11px;color:#b5bdcb;text-align:center}
-nav b{display:block;font-size:19px;margin-bottom:4px}
+:root{
+ --bg:#07090f;
+ --panel:#111722;
+ --panel2:#171f2d;
+ --gold:#e9c36a;
+ --gold2:#f8dfa0;
+ --muted:#929bad;
+ --line:rgba(233,195,106,.16);
+}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% -15%,#202b40 0%,#0b101a 42%,var(--bg) 75%);
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:95px;
+}
+header{
+ padding:23px 19px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.logo{
+ font-size:32px;
+ font-weight:1000;
+ letter-spacing:7px;
+ color:var(--gold);
+ text-shadow:0 0 25px #e9c36a44;
+}
+.sub{font-size:9px;color:#8993a5;letter-spacing:4px;margin-top:4px}
+.gold{color:var(--gold)}
+header .gold{
+ border:1px solid var(--line);
+ background:#e9c36a12;
+ border-radius:30px;
+ padding:9px 12px;
+ font-size:10px;
+ letter-spacing:1px;
+}
+.page{display:none;padding:0 17px;animation:appear .3s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(9px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.search{
+ background:#141c2a;
+ border:1px solid #303b4e;
+ border-radius:15px;
+ padding:16px;
+ color:white;
+ width:100%;
+ outline:none;
+ font-size:13px;
+}
+.search:focus{border-color:var(--gold);box-shadow:0 0 18px #e9c36a20}
+h1{font-size:29px;line-height:1.2}
+h2{font-size:21px;margin:25px 0 16px}
+p{line-height:1.6;color:#b0b8c6;font-size:13px}
+.hero{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(135deg,#27344a,#151d2b 60%,#0e131e);
+ border:1px solid #53607955;
+ border-radius:23px;
+ padding:27px 22px;
+ margin:19px 0;
+ box-shadow:0 15px 40px #0007;
+}
+.hero:after{
+ content:"KADR";
+ position:absolute;
+ right:-12px;
+ bottom:-27px;
+ font-size:85px;
+ font-weight:1000;
+ color:#ffffff08;
+ letter-spacing:5px;
+ pointer-events:none;
+}
+.hero .gold{font-size:11px;letter-spacing:3px}
+button{cursor:pointer;transition:.2s}
+button:active{transform:scale(.96)}
+.btn{
+ border:0;
+ background:linear-gradient(135deg,var(--gold2),var(--gold));
+ color:#15130d;
+ border-radius:12px;
+ padding:14px 19px;
+ font-weight:900;
+ box-shadow:0 5px 20px #e9c36a25;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.movie{
+ background:linear-gradient(145deg,#1b2535,#101620);
+ border:1px solid #ffffff0c;
+ border-radius:16px;
+ padding:9px;
+ cursor:pointer;
+ transition:.25s;
+ box-shadow:0 8px 20px #0003;
+}
+.movie:active{transform:scale(.97)}
+.poster{
+ height:175px;
+ border-radius:11px;
+ background:linear-gradient(145deg,#35445d,#111827);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--gold);
+ font-weight:bold;
+ overflow:hidden;
+}
+.name{font-size:13px;font-weight:bold;margin-top:11px}
+.info{font-size:11px;color:var(--muted);margin-top:6px}
+.menu{
+ background:linear-gradient(120deg,#192333,#111823);
+ border:1px solid #ffffff0d;
+ padding:17px;
+ border-radius:15px;
+ margin:11px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ cursor:pointer;
+}
+.profilebox{
+ text-align:center;
+ background:linear-gradient(145deg,#202b3d,#111722);
+ border:1px solid var(--line);
+ border-radius:22px;
+ padding:27px;
+ box-shadow:0 12px 35px #0005;
+}
+.avatar{
+ font-size:48px;
+ background:#29364a;
+ border:2px solid var(--gold);
+ border-radius:50%;
+ width:88px;
+ height:88px;
+ margin:auto;
+ padding:13px;
+}
+input{color:white}
+nav{
+ position:fixed;
+ z-index:10;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#0c111bee;
+ backdrop-filter:blur(18px);
+ border-top:1px solid #ffffff12;
+ display:flex;
+ justify-content:space-around;
+ padding:13px 2px calc(13px + env(safe-area-inset-bottom));
+}
+nav button{
+ background:none;
+ border:0;
+ color:#929bad;
+ font-size:10px;
+}
+nav button b{
+ display:block;
+ font-size:21px;
+ margin-bottom:5px;
+}
+nav button.selected{color:var(--gold)}
+
+
+/* KADR PREMIUM HOME */
+.home-top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 8px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+.home-top h1{font-size:35px;line-height:1.08;margin:13px 0}
+.home-top h1 span{color:var(--gold)}
+.home-top p{color:var(--muted);font-size:13px;max-width:240px;line-height:1.6}
+.hero-symbol{font-size:92px;font-weight:1000;color:#e9c36a18;text-shadow:0 0 35px #e9c36a22}
+#home .hero{min-height:245px;background:radial-gradient(circle at 85% 15%,#9c793d55,transparent 35%),linear-gradient(130deg,#27344b,#111927 70%);padding:24px}
+.feature-chip{display:inline-block;color:var(--gold);font-size:9px;letter-spacing:2px;border:1px solid #e9c36a55;border-radius:30px;padding:8px 11px}
+#home .hero h2{font-size:25px;line-height:1.2;margin:20px 0 9px}
+#home .hero p{font-size:12px;color:#c0c7d2;line-height:1.6}
+#home .hero .btn{margin-top:10px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
+.section-head h2{margin:0;font-size:19px}
+.section-head span{font-size:8px;letter-spacing:1.5px;color:var(--muted)}
+.genre-row{display:flex;gap:9px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.genre-row::-webkit-scrollbar{display:none}
+.genre-row button{white-space:nowrap;border:1px solid #ffffff18;background:#182131;color:#e5e8ee;border-radius:30px;padding:11px 14px;font-size:11px}
+#homeMovies{display:flex;overflow-x:auto;gap:13px;padding-bottom:10px;scrollbar-width:none}
+#homeMovies .movie{min-width:145px;max-width:145px}
+#homeMovies .poster{height:190px}
+.movie{overflow:hidden}
+.poster{position:relative;isolation:isolate}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 30%,#ffffff30,transparent 40%),linear-gradient(145deg,#35445d,#101725)}
+.poster-mark{font-size:24px;letter-spacing:5px;font-weight:1000;color:#ffffff30}
+.poster-code{position:absolute;left:11px;bottom:29px;font-size:20px;font-weight:1000;color:#fff}
+.poster-genre{position:absolute;left:12px;bottom:12px;font-size:9px;color:#e9c36a;letter-spacing:2px;text-transform:uppercase}
+.movie-badge{position:absolute;top:9px;left:9px;background:#e9c36a;color:#17130a;border-radius:5px;padding:5px 7px;font-size:8px;font-weight:900}
+.movie-badge.premium-badge{background:#171b27;color:var(--gold);border:1px solid var(--gold)}
+.art-drama:before{background:radial-gradient(circle at 70% 25%,#d4a66b77,transparent 38%),linear-gradient(145deg,#5b3d3c,#171725)}
+.art-action:before{background:radial-gradient(circle at 65% 25%,#db654b88,transparent 38%),linear-gradient(145deg,#592e36,#151827)}
+.art-fantasy:before{background:radial-gradient(circle at 65% 25%,#6e8ddc99,transparent 38%),linear-gradient(145deg,#303f70,#15182b)}
+.art-comedy:before{background:radial-gradient(circle at 65% 25%,#d9b35b88,transparent 38%),linear-gradient(145deg,#66502c,#202033)}
+.art-default:before{background:linear-gradient(145deg,#48536c,#171c2b)}
+.premium-banner{display:flex;justify-content:space-between;align-items:center;margin:25px 0 15px;padding:22px;border:1px solid #e9c36a55;border-radius:20px;background:radial-gradient(circle at 90% 20%,#e9c36a30,transparent 40%),linear-gradient(120deg,#252536,#121824);cursor:pointer}
+.premium-banner span{font-size:9px;letter-spacing:2px;color:var(--gold)}
+.premium-banner h2{font-size:19px;line-height:1.3;margin:12px 0}
+.premium-banner p{font-size:11px;color:var(--muted)}
+.premium-crown{font-size:53px;color:var(--gold);text-shadow:0 0 25px #e9c36a55}
+
+.detail-description{color:#c1c8d4;font-size:13px;line-height:1.7;margin:15px 0 22px}
+
+.catalog-genres{display:flex;gap:8px;overflow-x:auto;margin:14px 0;scrollbar-width:none}
+.catalog-genres button{white-space:nowrap;background:#192333;color:#e9c36a;border:1px solid #e9c36a44;border-radius:20px;padding:10px 14px;font-size:11px}
+.catalog-genres button:active{background:#e9c36a;color:#111}
 </style>
 </head>
 <body>
 <header>
 <div><div class="logo">KADR</div><div class="sub">CINEMA EXPERIENCE</div></div>
-<div class="profile">👤</div>
+<div class="gold">✦ PREMIUM</div>
 </header>
 
-<div class="search">🔎 Kino nomi yoki 4 xonali kod...</div>
+<section id="home" class="page active">
+  <div class="home-top">
+    <div><span class="eyebrow">KADR ORIGINALS</span><h1>Kino olamiga<br><span>sho‘ng‘ing.</span></h1>
+    <p>Sevimli filmlaringiz — bitta premium makonda.</p></div>
+    <div class="hero-symbol">K</div>
+  </div>
+  <div class="hero">
+    <div class="feature-chip">✦ HAFTANING TANLOVI</div>
+    <h2>Har bir kadr —<br>alohida taassurot.</h2>
+    <p>Yangi filmlar va unutilmas hikoyalarni kashf eting.</p>
+    <button class="btn" onclick="showPage('movies')">Kinolarni ko‘rish <span>→</span></button>
+  </div>
+  <div class="section-head"><h2>Janrlar</h2><span>KO‘RIB CHIQISH</span></div>
+  <div class="genre-row">
+    <button onclick="filterGenre('Drama')">🎭 Drama</button>
+    <button onclick="filterGenre('Jangari')">⚡ Jangari</button>
+    <button onclick="filterGenre('Fantastika')">🚀 Fantastika</button>
+    <button onclick="filterGenre('Komediya')">☻ Komediya</button>
+  </div>
+  <div class="section-head"><h2>🔥 Trendda</h2><span>TOP KINOLAR</span></div>
+  <div id="homeMovies" class="grid"></div>
+  <div class="premium-banner" onclick="showPage('premium')">
+    <div><span>✦ KADR PREMIUM</span><h2>Kino zavqini<br>chegarasiz his eting.</h2><p>Premium olamga qo‘shiling.</p></div>
+    <div class="premium-crown">♛</div>
+  </div>
+</section>
 
-<div class="hero">
-<div class="tag">KADR ORIGINAL</div>
-<h1>Kino olamiga xush kelibsiz</h1>
-<p>Sevimli filmlaringiz — bitta platformada.</p>
-<button class="btn" onclick="alert('Tez orada!')">Kashf qilish →</button>
+<section id="movies" class="page">
+<h2>🎬 Barcha kinolar</h2>
+<input class="search" placeholder="Kino qidirish..." oninput="searchMovies(this.value)">
+<div class="catalog-genres">
+<button onclick="filterGenre('all')">Barchasi</button>
+<button onclick="filterGenre('Drama')">Drama</button>
+<button onclick="filterGenre('Jangari')">Jangari</button>
+<button onclick="filterGenre('Fantastika')">Fantastika</button>
+<button onclick="filterGenre('Komediya')">Komediya</button>
 </div>
+<div id="movieList" class="grid" style="margin-top:17px"></div>
+</section>
 
-<h3>🎭 Janrlar</h3>
-<div class="genres">
-<div class="genre">Barchasi</div>
-<div class="genre">Jangari</div>
-<div class="genre">Drama</div>
-<div class="genre">Komediya</div>
-<div class="genre">Fantastika</div>
-</div>
+<section id="saved" class="page">
+<h2>❤️ Saqlangan kinolar</h2>
+<div id="savedList" class="grid"></div>
+</section>
 
-<h3>🔥 Tavsiya etiladi</h3>
-<div class="movies">
-<div><div class="poster">KADR POSTER</div><div class="movie-name">Kino nomi</div><div class="movie-info">Drama · Bepul</div></div>
-<div><div class="poster">KADR POSTER</div><div class="movie-name">Kino nomi</div><div class="movie-info">Jangari · Premium</div></div>
+<section id="premium" class="page">
+<h2 class="gold">👑 KADR PREMIUM</h2>
+<div class="hero"><h2>Cheksiz kino olami</h2><p>Premium filmlardan foydalanish imkoniyati.</p></div>
+<div class="menu">7 kun <b>3 000 so‘m</b></div>
+<div class="menu">1 oy <b>10 000 so‘m</b></div>
+<div class="menu">2 oy <b>21 000 so‘m</b></div>
+<div class="menu">3 oy <b>33 000 so‘m</b></div>
+<div class="menu">4 oy <b>44 000 so‘m</b></div>
+<p class="info">To‘lov va obunani faollashtirish keyingi bosqichda ulanadi.</p>
+</section>
+
+<section id="profile" class="page">
+<h2>👤 Mening profilim</h2>
+<div class="profilebox">
+<div class="avatar">👤</div>
+<h2 id="userName">KADR foydalanuvchisi</h2>
+<p class="info" id="userId">Telegram foydalanuvchisi</p>
+<div class="gold">✦ BEPUL TARIF</div>
 </div>
+<div class="menu" onclick="showPage('settings')">⚙️ Sozlamalar <b>›</b></div>
+<div class="menu" onclick="showPage('premium')">👑 Premium obuna <b>›</b></div>
+<div class="menu" onclick="alert('Yordam bo‘limi keyingi bosqichda ulanadi')">❓ Yordam <b>›</b></div>
+</section>
+
+<section id="settings" class="page">
+<h2>⚙️ Sozlamalar</h2>
+<div class="menu" onclick="showPage('profile')">👤 Profilim <b>›</b></div>
+<div class="menu" onclick="alert('Parol Telegram orqali himoyalanadi')">🔐 Xavfsizlik <b>›</b></div>
+<div class="menu" onclick="alert('Til: O‘zbekcha')">🌐 Til <b>›</b></div>
+<div class="menu" onclick="showPage('home')">🏠 Bosh sahifa <b>›</b></div>
+</section>
+
+
+<section id="admin" class="page">
+  <h2>👑 KADR ADMIN PANEL</h2>
+  <div class="profilebox">
+    <input id="movieName" placeholder="Kino nomi">
+    <input id="movieGenre" placeholder="Janr (Drama, Jangari...)">
+    <select id="movieType">
+      <option value="Bepul">Bepul</option>
+      <option value="Premium">Premium</option>
+    </select>
+    <input id="movieYear" placeholder="Yili" type="number">
+    <textarea id="movieDescription" placeholder="Kino tavsifi"></textarea>
+    <button onclick="addMovie()">➕ Kinoni qo‘shish</button>
+  </div>
+</section>
+
+<section id="detail" class="page">
+<button class="btn" onclick="showPage('movies')">← Orqaga</button>
+<h2 id="detailName"></h2>
+<div class="hero"><div class="poster" style="height:220px">KADR CINEMA</div></div>
+<p id="detailInfo"></p><p id="detailDescription" class="detail-description"></p>
+<button class="btn" onclick="alert('Video keyingi bosqichda ulanadi')">▶ Tomosha qilish</button>
+<button class="btn" onclick="saveMovie()">♡ Saqlash</button>
+</section>
 
 <nav>
-<span><b>⌂</b>Bosh sahifa</span>
-<span><b>▦</b>Kinolar</span>
-<span><b>♡</b>Saqlangan</span>
-<span><b>♙</b>Profil</span>
+<button class="selected" onclick="showPage('home',this)"><b>⌂</b>Bosh sahifa</button>
+<button onclick="showPage('movies',this)"><b>▦</b>Kinolar</button>
+<button onclick="showPage('saved',this)"><b>♡</b>Saqlangan</button>
+<button onclick="showPage('premium',this)"><b>✦</b>Premium</button>
+<button onclick="showPage('profile',this)"><b>♙</b>Profil</button>
 </nav>
+
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+let movies=[
+{code:"0001",name:"KADR filmi 1",genre:"Drama",type:"Bepul",year:"2026",rating:"—",description:"Kino haqida batafsil tavsif keyin administrator tomonidan kiritiladi."},
+{code:"0002",name:"KADR filmi 2",genre:"Jangari",type:"Premium",year:"2026",rating:"—",description:"Kino haqida batafsil tavsif keyin administrator tomonidan kiritiladi."},
+{code:"0003",name:"KADR filmi 3",genre:"Fantastika",type:"Bepul",year:"2026",rating:"—",description:"Kino haqida batafsil tavsif keyin administrator tomonidan kiritiladi."},
+{code:"0004",name:"KADR filmi 4",genre:"Komediya",type:"Premium",year:"2026",rating:"—",description:"Kino haqida batafsil tavsif keyin administrator tomonidan kiritiladi."}
+];
+fetch("/api/movies").then(r=>r.json()).then(data=>{if(data.success && data.movies.length){movies=data.movies;const list=document.getElementById("movieList");if(list)list.innerHTML=movies.map(movieCard).join("");}}).catch(e=>console.log("Kinolar yuklanmadi",e));
+let selected=null;
+let saved=JSON.parse(localStorage.getItem("kadrSaved")||"[]");
+
+
+async function addMovie(){
+  const name = document.getElementById('movieName').value.trim();
+  const genre = document.getElementById('movieGenre').value.trim();
+  const type = document.getElementById('movieType').value;
+  const year = document.getElementById('movieYear').value.trim();
+  const description = document.getElementById('movieDescription').value.trim();
+
+  if(!name || !genre || !type){
+    alert('Kino nomi va janrini kiriting!');
+    return;
+  }
+
+  if(!tg || !tg.initData){
+    alert('Telegram Mini App ichida oching!');
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/admin/movies', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        initData: tg.initData,
+        name, genre, type, year, description
+      })
+    });
+
+    const result = await response.json();
+
+    if(!result.success){
+      alert(result.message || 'Kino qo‘shilmadi!');
+      return;
+    }
+
+    movies.push(result.movie);
+    renderMovies();
+    ['movieName','movieGenre','movieYear','movieDescription'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    alert('Kino muvaffaqiyatli qo‘shildi!');
+    showPage('movies');
+  } catch(error) {
+    alert('Server bilan aloqa xatosi!');
+    console.error(error);
+  }
+}
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+ if(btn)btn.classList.add('selected');
+ if(id==='saved')renderSaved();
+}
+function movieCard(m){
+ const art = ({Drama:'art-drama',Jangari:'art-action',Fantastika:'art-fantasy',Komediya:'art-comedy'})[m.genre] || 'art-default';
+ return `<div class="movie" onclick="openMovie('${m.code}')">
+ <div class="poster ${art}">
+  <span class="poster-mark">KADR</span>
+  <span class="poster-code">${m.code}</span>
+  <span class="poster-genre">${m.genre}</span>
+  <span class="movie-badge ${m.type==='Premium'?'premium-badge':''}">${m.type==='Premium'?'✦ PREMIUM':'BEPUL'}</span>
+ </div>
+ <div class="name">${m.name}</div>
+ <div class="info">${m.genre} · ${m.year}</div>
+ <div class="info">★ ${m.rating} <span style="float:right">${m.type}</span></div></div>`;
+}
+function renderMovies(list=movies){
+ document.getElementById('movieList').innerHTML=list.map(movieCard).join('');
+ document.getElementById('homeMovies').innerHTML=movies.slice(0,2).map(movieCard).join('');
+}
+
+function filterGenre(genre){
+ const result = genre === 'all' ? movies : movies.filter(m => m.genre === genre);
+ document.getElementById('movieList').innerHTML = result.map(movieCard).join('');
+ showPage('movies');
+}
+
+function searchMovies(q){
+ let result=movies.filter(m=>m.name.toLowerCase().includes(q.toLowerCase())||m.code.includes(q));
+ document.getElementById('movieList').innerHTML=result.map(movieCard).join('');
+ showPage('movies');
+}
+function openMovie(code){
+ selected=movies.find(m=>m.code===code);
+ if(!selected)return;
+ document.getElementById('detailName').textContent=selected.name;
+ document.getElementById('detailInfo').textContent=selected.genre+' · '+selected.year+' · '+selected.type+' · Kod: '+selected.code;
+ document.getElementById('detailDescription').textContent=selected.description;
+ showPage('detail');
+}
+function saveMovie(){
+ if(!selected)return;
+ if(!saved.includes(selected.code))saved.push(selected.code);
+ localStorage.setItem('kadrSaved',JSON.stringify(saved));
+ alert('Saqlanganlarga qo‘shildi!');
+}
+function renderSaved(){
+ document.getElementById('savedList').innerHTML=movies.filter(m=>saved.includes(m.code)).map(movieCard).join('')||'<p>Hozircha saqlangan kino yo‘q.</p>';
+}
+const user=tg?.initDataUnsafe?.user;
+if(user){
+ document.getElementById('userName').textContent=[user.first_name,user.last_name].filter(Boolean).join(' ');
+ document.getElementById('userId').textContent='ID: '+user.id;
+}
+renderMovies();
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+async function loadTelegramProfile() {
+  const tg = window.Telegram?.WebApp;
+  if (!tg) return;
+
+  tg.ready();
+  tg.expand();
+
+  try {
+    const response = await fetch('/api/profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ initData: tg.initData })
+    });
+
+    const result = await response.json();
+
+    if (!result.success) {
+      console.log('Profil tasdiqlanmadi');
+      return;
+    }
+
+    document.getElementById('userName').textContent =
+  result.user.first_name;
+
+document.getElementById('userId').textContent =
+  'Telegram ID: ' + result.user.id;
+
+    if (result.isAdmin) {
+      const adminButton = document.createElement('div');
+      adminButton.className = 'menu';
+      adminButton.textContent = '👑 Admin panel';
+      adminButton.onclick = () => showPage('admin');
+      document.getElementById('profile').appendChild(adminButton);
+    }
+  } catch (error) {
+    console.error('Profil yuklanmadi:', error);
+  }
+}
+
+loadTelegramProfile();
+</script>
 </body>
 </html>
